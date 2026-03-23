@@ -1,0 +1,89 @@
+<section class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h3 mb-0">Listado de usuarios</h1>
+</section>
+
+@if (message) {
+  <app-alert [message]="message" [type]="messageType" (closed)="clearMessage()"></app-alert>
+}
+
+@if (isLoading) {
+  <div class="text-center py-5">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-3 mb-0">Cargando usuarios...</p>
+  </div>
+} @else {
+  <div class="row g-4 justify-content-center">
+    @for (user of users; track user._id) {
+      <article class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex justify-content-center">
+        <div class="card user-card border-secondary-subtle">
+          <div class="card-body text-center">
+            <img [src]="user.image" [alt]="user.first_name" class="user-image mb-3" />
+            <h2 class="h6 card-title mb-3">{{ user.first_name }} {{ user.last_name }}</h2>
+
+            <div class="actions-row">
+              <button class="action-btn" (click)="goToDetail(user._id)" type="button">
+                <i class="bi bi-search action-icon"></i>
+                <span>Ver detalle</span>
+              </button>
+
+              <button class="action-btn" (click)="goToUpdate(user._id)" type="button">
+                <i class="bi bi-arrow-repeat action-icon"></i>
+                <span>Actualizar</span>
+              </button>
+
+              <button class="action-btn" (click)="deleteUser(user)" type="button">
+                <i class="bi bi-trash action-icon"></i>
+                <span>Borrar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+
+  <nav class="pager-mock" aria-label="Paginacion usuarios">
+    <button
+      class="pager-nav"
+      type="button"
+      [disabled]="currentPage === 1"
+      (click)="goToPreviousPage()"
+    >
+      Anterior
+    </button>
+
+    <div class="pager-dots">
+      @for (page of pageNumbers; track page) {
+        <button
+          class="pager-dot"
+          [class.active]="page === currentPage"
+          type="button"
+          (click)="goToPage(page)"
+        >
+          {{ page }}
+        </button>
+      }
+    </div>
+
+    <button
+      class="pager-nav"
+      type="button"
+      [disabled]="currentPage === totalPages"
+      (click)="goToNextPage()"
+    >
+      Siguiente
+    </button>
+  </nav>
+}
+
+<app-confirm-modal
+  [open]="showDeleteModal"
+  title="Confirmar eliminacion"
+  message="Esta accion eliminara el usuario seleccionado."
+  [userName]="selectedUser ? selectedUser.first_name + ' ' + selectedUser.last_name : ''"
+  [userImage]="selectedUser?.image ?? ''"
+  confirmText="Eliminar usuario"
+  cancelText="Cancelar"
+  (confirmed)="confirmDelete()"
+  (cancelled)="cancelDelete()"
+></app-confirm-modal>

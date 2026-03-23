@@ -1,0 +1,7 @@
+<div class="pretty-alert" [ngClass]="'pretty-alert-' + type" role="alert">
+  <i [class]="iconClass" aria-hidden="true"></i>
+  <p class="mb-0">{{ message }}</p>
+  @if (dismissible) {
+    <button type="button" class="btn-close ms-auto" aria-label="Cerrar alerta" (click)="close()"></button>
+  }
+</div>

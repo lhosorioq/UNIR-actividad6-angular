@@ -1,0 +1,81 @@
+.user-card {
+  width: 100%;
+  max-width: 235px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+}
+
+.user-image {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #d9d9d9;
+}
+
+.actions-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.action-btn {
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  color: #555;
+  font-size: 0.78rem;
+  padding: 0.15rem 0.2rem;
+}
+
+.action-btn:hover {
+  color: #222;
+}
+
+.action-icon {
+  font-size: 1.85rem;
+  line-height: 1;
+}
+
+.pager-mock {
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.pager-dots {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.pager-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #a9a9a9;
+  background: #fff;
+  font-size: 0.85rem;
+}
+
+.pager-dot.active {
+  background: #2f5fe7;
+  border-color: #2f5fe7;
+  color: #fff;
+}
+
+.pager-nav {
+  border: 1px solid #a9a9a9;
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.pager-nav:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

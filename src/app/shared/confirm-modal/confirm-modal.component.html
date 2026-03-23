@@ -1,0 +1,28 @@
+@if (open) {
+  <div class="confirm-modal-backdrop" (click)="onBackdropClick()">
+    <section class="confirm-modal-card" (click)="$event.stopPropagation()">
+      <header class="confirm-modal-header">
+        <h3 class="mb-0">{{ title }}</h3>
+      </header>
+
+      <div class="confirm-modal-body">
+        @if (userImage) {
+          <img [src]="userImage" [alt]="userName" class="confirm-user-image" />
+        }
+        <p class="confirm-modal-message mb-0">{{ message }}</p>
+        @if (userName) {
+          <p class="confirm-user-name mb-0">{{ userName }}</p>
+        }
+      </div>
+
+      <footer class="confirm-modal-actions">
+        <button class="btn btn-outline-secondary" type="button" (click)="onCancel()">
+          {{ cancelText }}
+        </button>
+        <button class="btn btn-danger" type="button" (click)="onConfirm()">
+          {{ confirmText }}
+        </button>
+      </footer>
+    </section>
+  </div>
+}

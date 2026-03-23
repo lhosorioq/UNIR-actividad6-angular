@@ -1,0 +1,84 @@
+<section class="card shadow-sm">
+  <div class="card-body">
+    <h1 class="h3 mb-4">{{ title }}</h1>
+
+    @if (message) {
+      <app-alert [message]="message" [type]="messageType" (closed)="clearMessage()"></app-alert>
+    }
+
+    @if (isLoading) {
+      <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-3 mb-0">Cargando datos del usuario...</p>
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="first_name">Nombre</label>
+            <input id="first_name" class="form-control" formControlName="first_name" />
+            @if (hasError('first_name', 'required')) {
+              <small class="text-danger">El nombre es obligatorio.</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label" for="last_name">Apellidos</label>
+            <input id="last_name" class="form-control" formControlName="last_name" />
+            @if (hasError('last_name', 'required')) {
+              <small class="text-danger">Los apellidos son obligatorios.</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label" for="username">Username</label>
+            <input id="username" class="form-control" formControlName="username" />
+            @if (hasError('username', 'required')) {
+              <small class="text-danger">El username es obligatorio.</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label" for="email">Email</label>
+            <input id="email" class="form-control" formControlName="email" />
+            @if (hasError('email', 'required')) {
+              <small class="text-danger">El email es obligatorio.</small>
+            }
+            @if (hasError('email', 'email')) {
+              <small class="text-danger d-block">Introduce un email válido.</small>
+            }
+          </div>
+
+          <div class="col-12">
+            <label class="form-label" for="image">URL de la imagen</label>
+            <input id="image" class="form-control" formControlName="image" />
+            @if (hasError('image', 'required')) {
+              <small class="text-danger">La imagen es obligatoria.</small>
+            }
+            @if (hasError('image', 'pattern')) {
+              <small class="text-danger d-block">Introduce una URL válida (http/https).</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label" for="password">Password</label>
+            <input id="password" class="form-control" type="password" formControlName="password" />
+            @if (hasError('password', 'required')) {
+              <small class="text-danger">La password es obligatoria.</small>
+            }
+            @if (hasError('password', 'minlength')) {
+              <small class="text-danger d-block">Mínimo 4 caracteres.</small>
+            }
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <button class="btn btn-primary" type="submit" [disabled]="isSubmitting">
+            {{ submitLabel }}
+          </button>
+          <button class="btn btn-secondary" type="button" (click)="goHome()">Volver al listado</button>
+        </div>
+      </form>
+    }
+  </div>
+</section>
